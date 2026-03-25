@@ -1,0 +1,11 @@
+Model Information:
+* title:	Resistor 3D
+* source:	https://sketchfab.com/3d-models/resistor-3d-96733737f4b44a6d84cd68ec0035381b
+* author:	syukurmanhia3 (https://sketchfab.com/syukurmanhia3)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Resistor 3D" (https://sketchfab.com/3d-models/resistor-3d-96733737f4b44a6d84cd68ec0035381b) by syukurmanhia3 (https://sketchfab.com/syukurmanhia3) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
