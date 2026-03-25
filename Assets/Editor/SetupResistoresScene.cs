@@ -77,11 +77,14 @@ namespace EletricoSeguro.Editor
             {
                 bool ok = EditorUtility.DisplayDialog(
                     "Cena Resistores já existe",
-                    "Uma cena Resistores já foi criada nesta cena. Recriar do zero?",
-                    "Recriar", "Cancelar");
+                    "Uma cena Resistores já foi criada nesta cena. Criar nova cena e sobrescrever?",
+                    "Criar nova cena", "Cancelar");
                 if (!ok) return;
-                Undo.DestroyObjectImmediate(existente.gameObject);
             }
+
+            EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo();
+            GarantirPasta("Assets/Scenes/EletricoSeguro");
+            var novaScene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
             GameObject root = new GameObject("Resistores_Root");
             Undo.RegisterCreatedObjectUndo(root, "Criar Cena Resistores");
@@ -95,10 +98,12 @@ namespace EletricoSeguro.Editor
 
             Selection.activeGameObject = root;
             SceneView.lastActiveSceneView?.FrameSelected();
-            EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
+            const string scenePath = "Assets/Scenes/EletricoSeguro/Resistores.unity";
+            EditorSceneManager.SaveScene(novaScene, scenePath);
+            AssetDatabase.Refresh();
+            AdicionarAoBuildSettings(scenePath);
 
-            Debug.Log("[SetupResistoresScene] ✔ Cena Resistores criada (v1.1). " +
-                      "Lembre-se de remover ResistoresSceneRoot antes de fazer build.");
+            Debug.Log("[SetupResistoresScene] ✔ Cena Resistores criada e salva em " + scenePath);
         }
 
         // ─────────────────────────────────────────────────────────────────────
@@ -755,6 +760,30 @@ namespace EletricoSeguro.Editor
             if (mat.HasProperty("_Surface"))
                 mat.SetFloat("_Surface", 0f); // 0 = Opaque
             return mat;
+        }
+
+        // ─── Helpers de cena ─────────────────────────────────────────────────
+
+        static void GarantirPasta(string pasta)
+        {
+            string[] partes = pasta.Split('/');
+            string acum = partes[0];
+            for (int i = 1; i < partes.Length; i++)
+            {
+                string prox = acum + "/" + partes[i];
+                if (!AssetDatabase.IsValidFolder(prox))
+                    AssetDatabase.CreateFolder(acum, partes[i]);
+                acum = prox;
+            }
+        }
+
+        static void AdicionarAoBuildSettings(string caminho)
+        {
+            var cenas = new System.Collections.Generic.List<EditorBuildSettingsScene>(
+                EditorBuildSettings.scenes);
+            cenas.RemoveAll(s => s.path == caminho);
+            cenas.Insert(0, new EditorBuildSettingsScene(caminho, true));
+            EditorBuildSettings.scenes = cenas.ToArray();
         }
     }
 }

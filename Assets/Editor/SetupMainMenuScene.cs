@@ -76,11 +76,14 @@ namespace EletricoSeguro.Editor
             {
                 bool ok = EditorUtility.DisplayDialog(
                     "Cena MainMenu já existe",
-                    "Uma cena MainMenu já foi criada nesta cena. Recriar do zero?",
-                    "Recriar", "Cancelar");
+                    "Uma cena MainMenu já foi criada nesta cena. Criar nova cena e sobrescrever?",
+                    "Criar nova cena", "Cancelar");
                 if (!ok) return;
-                Undo.DestroyObjectImmediate(existente.gameObject);
             }
+
+            EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo();
+            GarantirPasta("Assets/Scenes/EletricoSeguro");
+            var novaScene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
             GameObject root = new GameObject("MainMenu_Root");
             Undo.RegisterCreatedObjectUndo(root, "Criar Cena MainMenu");
@@ -93,10 +96,12 @@ namespace EletricoSeguro.Editor
 
             Selection.activeGameObject = root;
             SceneView.lastActiveSceneView?.FrameSelected();
-            EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
+            const string scenePath = "Assets/Scenes/EletricoSeguro/MainMenu.unity";
+            EditorSceneManager.SaveScene(novaScene, scenePath);
+            AssetDatabase.Refresh();
+            AdicionarAoBuildSettings(scenePath);
 
-            Debug.Log("[SetupMainMenuScene] ✔ Cena MainMenu criada. " +
-                      "Lembre-se de remover MainMenuSceneRoot antes de fazer build.");
+            Debug.Log("[SetupMainMenuScene] ✔ Cena MainMenu criada e salva em " + scenePath);
         }
 
         // ─────────────────────────────────────────────────────────────────────
@@ -451,7 +456,7 @@ namespace EletricoSeguro.Editor
             label.transform.SetParent(pai.transform, false);
             label.transform.localPosition = offsetLocal;
             label.transform.localScale    = Vector3.one * escala;
-            label.transform.localRotation = Quaternion.Euler(0f, 180f, 0f); // FIX espelho
+            label.transform.localRotation = Quaternion.identity;
             TextMesh tm = label.AddComponent<TextMesh>();
             tm.text      = texto;
             tm.fontSize  = 90;
@@ -480,6 +485,30 @@ namespace EletricoSeguro.Editor
             if (mat.HasProperty("_Surface"))
                 mat.SetFloat("_Surface", 0f); // Opaque
             return mat;
+        }
+
+        // ─── Helpers de cena ─────────────────────────────────────────────────
+
+        static void GarantirPasta(string pasta)
+        {
+            string[] partes = pasta.Split('/');
+            string acum = partes[0];
+            for (int i = 1; i < partes.Length; i++)
+            {
+                string prox = acum + "/" + partes[i];
+                if (!AssetDatabase.IsValidFolder(prox))
+                    AssetDatabase.CreateFolder(acum, partes[i]);
+                acum = prox;
+            }
+        }
+
+        static void AdicionarAoBuildSettings(string caminho)
+        {
+            var cenas = new System.Collections.Generic.List<EditorBuildSettingsScene>(
+                EditorBuildSettings.scenes);
+            cenas.RemoveAll(s => s.path == caminho);
+            cenas.Insert(0, new EditorBuildSettingsScene(caminho, true));
+            EditorBuildSettings.scenes = cenas.ToArray();
         }
     }
 }

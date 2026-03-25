@@ -62,6 +62,7 @@
   <ItemGroup>
     <Compile Include="Assets\Scripts\UI\InstalacaoEletricaChecklistUI.cs" />
     <Compile Include="Assets\Scripts\Managers\AudioManager.cs" />
+    <Compile Include="Assets\Scripts\UI\VRMenuTextSetup.cs" />
     <Compile Include="Assets\VRTemplateAssets\Scripts\DestroyObject.cs" />
     <Compile Include="Assets\Scripts\Scenarios\Resistores\DialInteraction.cs" />
     <Compile Include="Assets\VRTemplateAssets\Scripts\VideoTimeScrubControl.cs" />
@@ -69,11 +70,13 @@
     <Compile Include="Assets\VRTemplateAssets\Scripts\Rotator.cs" />
     <Compile Include="Assets\VRTemplateAssets\Scripts\XRKnob.cs" />
     <Compile Include="Assets\VRTemplateAssets\Scripts\BooleanToggleVisualsController.cs" />
+    <Compile Include="Assets\Scripts\UI\VRButtonHover.cs" />
     <Compile Include="Assets\Scripts\UI\MultimetroUI.cs" />
     <Compile Include="Assets\Scripts\Scenarios\InstalacaoEletrica\ScenarioManager_Instalacao.cs" />
     <Compile Include="Assets\Scripts\Scenarios\Resistores\MultimetroInteraction.cs" />
     <Compile Include="Assets\VRTemplateAssets\Scripts\RayAttachModifier.cs" />
     <Compile Include="Assets\Scripts\Scenarios\NR10_EPI\EPIEquipZone.cs" />
+    <Compile Include="Assets\Scripts\UI\VRMenuLayout.cs" />
     <Compile Include="Assets\VRTemplateAssets\Scripts\Callout.cs" />
     <Compile Include="Assets\VRTemplateAssets\Scripts\XRPokeFollowAffordanceFill.cs" />
     <Compile Include="Assets\Scripts\UI\HUDManager.cs" />

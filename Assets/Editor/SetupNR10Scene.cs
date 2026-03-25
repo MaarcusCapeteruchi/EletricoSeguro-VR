@@ -97,11 +97,14 @@ namespace EletricoSeguro.Editor
             {
                 bool ok = EditorUtility.DisplayDialog(
                     "Cena NR10 já existe",
-                    "Uma cena NR10 já foi criada nesta cena. Recriar do zero?",
-                    "Recriar", "Cancelar");
+                    "Uma cena NR10 já foi criada nesta cena. Criar nova cena e sobrescrever?",
+                    "Criar nova cena", "Cancelar");
                 if (!ok) return;
-                Undo.DestroyObjectImmediate(existente.gameObject);
             }
+
+            EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo();
+            GarantirPasta("Assets/Scenes/EletricoSeguro");
+            var novaScene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
             GameObject root = new GameObject("NR10_EPI_Root");
             Undo.RegisterCreatedObjectUndo(root, "Criar Cena NR10");
@@ -115,10 +118,12 @@ namespace EletricoSeguro.Editor
 
             Selection.activeGameObject = root;
             SceneView.lastActiveSceneView?.FrameSelected();
-            EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
+            const string scenePath = "Assets/Scenes/EletricoSeguro/NR10_EPI.unity";
+            EditorSceneManager.SaveScene(novaScene, scenePath);
+            AssetDatabase.Refresh();
+            AdicionarAoBuildSettings(scenePath);
 
-            Debug.Log("[SetupNR10Scene] ✔ Cena NR10_EPI criada (v1.1). " +
-                      "Lembre-se de remover NR10SceneRoot antes de fazer build.");
+            Debug.Log("[SetupNR10Scene] ✔ Cena NR10_EPI criada e salva em " + scenePath);
         }
 
         // ─────────────────────────────────────────────────────────────────────
@@ -543,6 +548,30 @@ namespace EletricoSeguro.Editor
                 mat.EnableKeyword("_ALPHABLEND_ON");
                 mat.renderQueue = (int)RenderQueue.Transparent;
             }
+        }
+
+        // ─── Helpers de cena ─────────────────────────────────────────────────
+
+        static void GarantirPasta(string pasta)
+        {
+            string[] partes = pasta.Split('/');
+            string acum = partes[0];
+            for (int i = 1; i < partes.Length; i++)
+            {
+                string prox = acum + "/" + partes[i];
+                if (!AssetDatabase.IsValidFolder(prox))
+                    AssetDatabase.CreateFolder(acum, partes[i]);
+                acum = prox;
+            }
+        }
+
+        static void AdicionarAoBuildSettings(string caminho)
+        {
+            var cenas = new System.Collections.Generic.List<EditorBuildSettingsScene>(
+                EditorBuildSettings.scenes);
+            cenas.RemoveAll(s => s.path == caminho);
+            cenas.Insert(0, new EditorBuildSettingsScene(caminho, true));
+            EditorBuildSettings.scenes = cenas.ToArray();
         }
     }
 }
