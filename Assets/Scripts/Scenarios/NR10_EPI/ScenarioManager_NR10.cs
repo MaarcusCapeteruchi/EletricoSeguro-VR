@@ -51,15 +51,16 @@ namespace EletricoSeguro.NR10_EPI
         // ─── Referências ──────────────────────────────────────────────────────────
 
         [Header("EPIs do Cenário")]
+        // IMPORTANTE: os 'id' aqui DEVEM bater com os objetos da cena criados por
+        // SetupNR10Scene.cs (EPI_<id>). Caso contrário o cenário não avança de fase.
         [SerializeField] private List<EPIItem> epis = new List<EPIItem>
         {
-            new EPIItem { id = "capacete",      nome = "Capacete de Segurança",          pontosPorAcao = 10 },
-            new EPIItem { id = "luvas",         nome = "Luvas Isolantes",                pontosPorAcao = 15 },
-            new EPIItem { id = "botina",        nome = "Botina com Isolamento Elétrico", pontosPorAcao = 10 },
-            new EPIItem { id = "oculos",        nome = "Óculos de Proteção",             pontosPorAcao = 10 },
-            new EPIItem { id = "uniforme",      nome = "Uniforme Antichama",             pontosPorAcao = 10 },
-            new EPIItem { id = "cinto",         nome = "Cinto de Segurança / Talabarte", pontosPorAcao = 15 },
-            new EPIItem { id = "protetor_audi", nome = "Protetor Auricular",             pontosPorAcao = 5  },
+            new EPIItem { id = "luvas",              nome = "Luvas Isolantes",                pontosPorAcao = 15 },
+            new EPIItem { id = "capacete",           nome = "Capacete de Segurança",          pontosPorAcao = 10 },
+            new EPIItem { id = "oculos",             nome = "Óculos de Proteção",             pontosPorAcao = 10 },
+            new EPIItem { id = "calcado",            nome = "Calçado de Segurança",           pontosPorAcao = 10 },
+            new EPIItem { id = "cinto",              nome = "Cinto de Segurança / Talabarte", pontosPorAcao = 15 },
+            new EPIItem { id = "protetor_auricular", nome = "Protetor Auricular",             pontosPorAcao = 5  },
         };
 
         [Header("Configuração de Pontuação")]

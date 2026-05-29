@@ -75,6 +75,7 @@
     <Compile Include="Assets\Scripts\Scenarios\InstalacaoEletrica\ScenarioManager_Instalacao.cs" />
     <Compile Include="Assets\Scripts\Scenarios\Resistores\MultimetroInteraction.cs" />
     <Compile Include="Assets\VRTemplateAssets\Scripts\RayAttachModifier.cs" />
+    <Compile Include="Assets\Scripts\DemoGuard.cs" />
     <Compile Include="Assets\Scripts\Scenarios\NR10_EPI\EPIEquipZone.cs" />
     <Compile Include="Assets\Scripts\UI\VRMenuLayout.cs" />
     <Compile Include="Assets\VRTemplateAssets\Scripts\Callout.cs" />
@@ -90,7 +91,11 @@
     <Compile Include="Assets\Scripts\Scenarios\Resistores\ResistorInteraction.cs" />
     <Compile Include="Assets\Scripts\Scenarios\Resistores\PonteiraProbe.cs" />
     <Compile Include="Assets\Scripts\Scenarios\Resistores\ScenarioManager_Resistores.cs" />
+    <Compile Include="Assets\Scripts\Scenarios\InstalacaoEletrica\InstalacaoDemoRunner.cs" />
+    <Compile Include="Assets\Scripts\Scenarios\NR10_EPI\NR10DemoRunner.cs" />
+    <Compile Include="Assets\Scripts\Scenarios\Resistores\ResistoresDemoRunner.cs" />
     <Compile Include="Assets\Scripts\UI\CircuitoBoardUI.cs" />
+    <Compile Include="Assets\Scripts\FreeWalkController.cs" />
     <Compile Include="Assets\Scripts\Scenarios\InstalacaoEletrica\DetectorTensaoInteraction.cs" />
     <Compile Include="Assets\Scripts\UI\ConquistasUI.cs" />
     <Compile Include="Assets\VRTemplateAssets\Scripts\BezierCurve.cs" />
@@ -108,6 +113,7 @@
     <Compile Include="Assets\Scripts\Scenarios\InstalacaoEletrica\DisjuntorInteraction.cs" />
     <Compile Include="Assets\VRTemplateAssets\Scripts\AnchorVisuals.cs" />
     <Compile Include="Assets\Scripts\UI\NR10ChecklistUI.cs" />
+    <Compile Include="Assets\Scripts\UI\MainMenuDemoRunner.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />
@@ -999,12 +1005,12 @@
       <HintPath>Library\ScriptAssemblies\Unity.RenderPipelines.Core.Runtime.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="Unity.Burst.Editor">
-      <HintPath>Library\ScriptAssemblies\Unity.Burst.Editor.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
     <Reference Include="glTFast.Editor">
       <HintPath>Library\ScriptAssemblies\glTFast.Editor.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Burst.Editor">
+      <HintPath>Library\ScriptAssemblies\Unity.Burst.Editor.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Unity.Rider.Editor">
@@ -1231,12 +1237,12 @@
       <HintPath>Library\ScriptAssemblies\Unity.TestTools.CodeCoverage.Editor.OpenCover.Model.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="Unity.VisualScripting.State.Editor">
-      <HintPath>Library\ScriptAssemblies\Unity.VisualScripting.State.Editor.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
     <Reference Include="glTFast">
       <HintPath>Library\ScriptAssemblies\glTFast.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.VisualScripting.State.Editor">
+      <HintPath>Library\ScriptAssemblies\Unity.VisualScripting.State.Editor.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Unity.XR.Interaction.Toolkit.Analytics.Editor">
